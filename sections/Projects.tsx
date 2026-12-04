@@ -2,8 +2,22 @@ import Reveal from "../animations/Reveal"
 
 const projects = [
   {
+    title: "OpenBuds",
+    problem:
+      "OnePlus Buds 4 have no official support on macOS, Windows or Linux, so ANC and battery can only be controlled from a phone.",
+    decision:
+      "Reverse-engineered the buds' BLE protocol from traffic captures and built a cross-platform Rust core (btleplug) with a CLI, plus a vendored btleplug patch to reach buds already connected at the OS level. A Tauri + React tray app sits on the same core.",
+    outcome: [
+      "ANC on / off / transparency control verified against the physical buds and the official app",
+      "Live left / right / case battery readout",
+      "Reliable discovery of already-connected buds without a BLE scan",
+      "Tray app shell with connection status, ANC buttons and battery display"
+    ],
+    links: [{ label: "GitHub", href: "https://github.com/vaisx05/openbuds" }],
+    tech: ["Rust", "BLE", "btleplug", "Tauri", "React", "Swift", "Reverse Engineering"]
+  },
+  {
     title: "API Guardian",
-    flagship: true,
     problem:
       "Client applications were directly consuming third-party APIs, exposing keys, making rate limits unenforceable, and offering no visibility into abuse or failures.",
     decision:
@@ -14,6 +28,7 @@ const projects = [
       "Clear observability into usage and failure patterns",
       "Deployable as self-hosted Docker or VPS-based system"
     ],
+    links: [{ label: "Case study", href: "/api-guardian" }],
     tech: [
       "Docker",
       "Reverse Proxy",
@@ -129,6 +144,24 @@ export default function Projects() {
                     ))}
                   </ul>
                 </div>
+
+                {/* Links */}
+                {project.links && (
+                  <div className="mt-6 flex flex-wrap gap-4">
+                    {project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        {...(link.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="text-sm text-accent hover:underline"
+                      >
+                        {link.label} →
+                      </a>
+                    ))}
+                  </div>
+                )}
 
                 {/* Tech */}
                 <div className="mt-8 flex flex-wrap gap-2">

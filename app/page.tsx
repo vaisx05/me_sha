@@ -1,5 +1,4 @@
 import About from "../sections/About";
-import ApiGuardian from "../sections/ApiGuardian";
 import Contact from "../sections/Contact";
 import Hero from "../sections/Hero";
 import Projects from "../sections/Projects";
@@ -10,7 +9,6 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <ApiGuardian />
       <Projects />
       <Skills />
       <About />

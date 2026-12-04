@@ -37,6 +37,7 @@ export default function About() {
             className="
               relative
               w-full max-w-sm mx-auto
+              overflow-hidden rounded-2xl
               md:translate-y-4
             "
           >
@@ -44,23 +45,21 @@ export default function About() {
             <div
               className="
                 absolute inset-0
-                bg-gradient-to-t from-black via-black/50 to-transparent
+                bg-gradient-to-t from-black/60 via-transparent to-transparent
                 z-10
               "
             />
 
             <Image
-              src="/me.png"
+              src="/me-new.jpeg"
               alt="Vaishak"
               width={420}
               height={520}
               priority
               className="
-                object-cover
-                rounded-2xl
-                grayscale
-                contrast-75
-                opacity-90
+                w-full h-[520px]
+                object-cover object-[50%_30%]
+                scale-125 origin-[50%_38%]
               "
             />
           </div>
