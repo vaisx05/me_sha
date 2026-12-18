@@ -5,21 +5,20 @@ import Lenis from '@studio-freight/lenis'
 
 export default function SmoothScroll ({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.12,
-      duration: 1.1,
-      smoothWheel: true
-    })
+    const lenis = new Lenis({ lerp: 0.12, duration: 1.1, smoothWheel: true })
+    ;(window as unknown as { __lenis?: Lenis }).__lenis = lenis
 
-    function raf (time: number) {
+    let raf = 0
+    function tick (time: number) {
       lenis.raf(time)
-      requestAnimationFrame(raf)
+      raf = requestAnimationFrame(tick)
     }
-
-    requestAnimationFrame(raf)
+    raf = requestAnimationFrame(tick)
 
     return () => {
+      cancelAnimationFrame(raf)
       lenis.destroy()
+      delete (window as unknown as { __lenis?: Lenis }).__lenis
     }
   }, [])
 
