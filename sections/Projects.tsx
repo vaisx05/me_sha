@@ -98,14 +98,10 @@ export default function Projects() {
                   group
                   rounded-2xl border
                   p-10 md:p-10
-                  ${project.flagship ? "md:p-12" : ""}
                   transition-all duration-300 ease-out
                   hover:-translate-y-1
-                  ${
-                    project.flagship
-                      ? "border-accent bg-neutral-900/80 shadow-[0_0_80px_rgba(59,130,246,0.15)] hover:shadow-[0_0_120px_rgba(59,130,246,0.25)]"
-                      : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
-                  }
+                  border-neutral-800 bg-neutral-900/60
+                  hover:border-neutral-600 hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)]
                 `}
               >
                 {/* Header */}
@@ -113,12 +109,6 @@ export default function Projects() {
                   <h3 className="text-2xl font-semibold text-neutral-200 group-hover:text-white transition-colors">
                     {project.title}
                   </h3>
-
-                  {project.flagship && (
-                    <span className="text-xs px-3 py-1 rounded-full border border-accent text-accent">
-                      Flagship
-                    </span>
-                  )}
                 </div>
 
                 {/* Problem */}
