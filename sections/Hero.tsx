@@ -1,69 +1,135 @@
 'use client'
 
-import { motion, useMotionValue, useTransform } from 'framer-motion'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import ParticleField from '../components/ParticleField'
+import Magnetic from '../components/Magnetic'
+import { useBootDone } from '../components/Boot'
+import { goTo } from '../components/Nav'
+
+const TAGS = ['Auth security', 'FIDO2', 'AWS', 'BLE', 'AI agents']
+const ROLES = ['passwordless auth', 'AWS infrastructure', 'AI voice agents', 'BLE tooling', 'secure APIs']
+const CHARS = '!<>-_\\/[]{}—=+*^?#01'
+
+function Tag ({ text }: { text: string }) {
+  const [t, setT] = useState(text)
+  const scramble = () => {
+    let f = 0
+    const iv = setInterval(() => {
+      setT(
+        text.split('').map((ch, i) => (i < f / 2 ? ch : ch === ' ' ? ' ' : CHARS[(Math.random() * CHARS.length) | 0])).join('')
+      )
+      if (++f > text.length * 2) { clearInterval(iv); setT(text) }
+    }, 28)
+  }
+  return (
+    <span
+      onMouseEnter={scramble}
+      data-hover
+      className='rounded-full border border-white/10 bg-white/[.03] px-3.5 py-[7px] font-mono text-xs text-neutral-400'
+    >
+      {t}
+    </span>
+  )
+}
+
+function RotatingRole () {
+  const [txt, setTxt] = useState('')
+  useEffect(() => {
+    let w = 0, c = 0, del = false
+    let t: ReturnType<typeof setTimeout>
+    const tick = () => {
+      const full = ROLES[w]
+      setTxt(full.slice(0, c))
+      if (!del && c === full.length) { del = true; t = setTimeout(tick, 1500); return }
+      if (del && c === 0) { del = false; w = (w + 1) % ROLES.length }
+      c += del ? -1 : 1
+      t = setTimeout(tick, del ? 35 : 70)
+    }
+    tick()
+    return () => clearTimeout(t)
+  }, [])
+  return (
+    <span className='font-mono text-[.85em] text-lime'>
+      {txt}<span className='animate-pulse'>▌</span>
+    </span>
+  )
+}
+
+const line = (delay: number, ready: boolean) => ({
+  initial: { y: '110%' },
+  animate: ready ? { y: 0 } : { y: '110%' },
+  transition: { duration: 1.1, ease: [0.2, 0.9, 0.2, 1] as const, delay }
+})
 
 export default function Hero () {
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX - window.innerWidth / 2)
-      mouseY.set(e.clientY - window.innerHeight / 2)
-    }
-
-    window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [mouseX, mouseY])
-
-  const x = useTransform(mouseX, [-500, 500], [-20, 20])
-  const y = useTransform(mouseY, [-500, 500], [-20, 20])
+  const ready = useBootDone()
 
   return (
     <section
-      id='hero-anchor'
-      className='relative min-h-screen py-32 px-6 flex items-center justify-center overflow-hidden'
+      id='hero'
+      className='relative flex min-h-screen flex-col justify-center overflow-hidden px-[6vw] pb-24 pt-32'
     >
-      {' '}
-      {/* Background gradient */}
-      <div className='absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,#1f2937,transparent_40%),radial-gradient(circle_at_80%_80%,#020617,transparent_40%)]' />
-      {/* Subtle glow */}
-      <div className='absolute inset-0 pointer-events-none'>
-        <div className='absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-[radial-gradient(circle,#3b82f680,transparent_40%)] opacity-20' />
-      </div>
-      {/* Content */}
-      <motion.div
-        style={{ x, y }}
-        className='relative z-10 text-center px-6 max-w-5xl'
-      >
-        <motion.h1
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          className='
-            font-grotesk
-            text-5xl sm:text-6xl md:text-7xl
-            font-extrabold
-            tracking-tight
-            leading-tight
-          '
-        >
-          Designing <span className='text-blue-500'>security-first</span>
-          <br />
-          systems that scale.
-        </motion.h1>
+      <ParticleField />
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className='mt-8 text-xl md:text-2xl text-neutral-400 tracking-wide'
-        >
-          AI agents • Mobile development • API security • Infrastructure
-        </motion.p>
-      </motion.div>
-      
+      <div className='pointer-events-none relative z-10 mx-auto w-full max-w-[1360px]'>
+        <div className='pointer-events-auto mb-9 flex flex-wrap gap-2.5'>
+          {TAGS.map(t => <Tag key={t} text={t} />)}
+        </div>
+
+        <h1 className='display font-grotesk text-[clamp(46px,9.4vw,148px)] font-semibold leading-[.92] tracking-[-0.055em]'>
+          <span className='block overflow-hidden pb-[.06em]'>
+            <motion.span className='inline-block' {...line(0, ready)}>Designing</motion.span>
+          </span>
+          <span className='block overflow-hidden pb-[.06em]'>
+            <motion.span className='inline-block' {...line(0.12, ready)}><em>security-first</em></motion.span>
+          </span>
+          <span className='block overflow-hidden pb-[.06em]'>
+            <motion.span className='inline-block' {...line(0.24, ready)}>systems that scale.</motion.span>
+          </span>
+        </h1>
+
+        <p className='mt-9 max-w-[580px] text-[clamp(16px,1.5vw,20px)] text-neutral-400'>
+          I&apos;m <b className='font-medium text-white'>Vaishak T</b> — a backend &amp; security engineer building{' '}
+          <RotatingRole /> that hold up in the real world.
+        </p>
+
+        <div className='pointer-events-auto mt-11 flex flex-wrap gap-3.5'>
+          <Magnetic>
+            <a
+              href='#work'
+              onClick={e => { e.preventDefault(); goTo('work') }}
+              className='inline-flex items-center gap-2.5 rounded-full border border-lime bg-lime px-6 py-4 text-[15px] font-medium text-black transition hover:border-white hover:bg-white'
+            >
+              See the work ↓
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href='#contact'
+              onClick={e => { e.preventDefault(); goTo('contact') }}
+              className='inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.03] px-6 py-4 text-[15px] font-medium transition hover:border-lime'
+            >
+              Let&apos;s talk ↗
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href='https://github.com/vaisx05'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[.03] px-6 py-4 text-[15px] font-medium transition hover:border-lime'
+            >
+              GitHub ↗
+            </a>
+          </Magnetic>
+        </div>
+      </div>
+
+      <div className='absolute bottom-8 left-[6vw] z-10 hidden items-center gap-3 font-mono text-[11px] tracking-widest text-neutral-500 md:flex'>
+        <i className='block h-[42px] w-px bg-gradient-to-b from-lime to-transparent' style={{ animation: 'drip 2s infinite' }} />
+        SCROLL
+      </div>
     </section>
   )
 }

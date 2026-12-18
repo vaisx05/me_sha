@@ -1,82 +1,63 @@
-import Reveal from "../animations/Reveal"
+import Reveal from '../animations/Reveal'
+import Marquee from '../components/Marquee'
 
 const skills = [
   {
+    title: 'Security & Authentication',
+    items: [
+      'FIDO2 / WebAuthn',
+      'Security Auditing & Hardening',
+      'Burp Suite, Nmap, Wireshark',
+      'OSINT',
+      'BLE Protocol Analysis',
+      'CAN / ECU Security (Concepts)',
+      'SDR'
+    ]
+  },
+  {
+    title: 'Backend & Cloud',
+    items: [
+      'FastAPI, Node.js, REST APIs',
+      'PostgreSQL, SQL Server, Redis, Firebase',
+      'AWS (EC2, RDS, RDS Proxy, ElastiCache, Rekognition, SSM)',
+      'Cloudflare (WAF, Turnstile, Pages)',
+      'Docker'
+    ]
+  },
+  {
     title: 'AI & Voice Systems',
-    items: [
-      'OpenAI API',
-      'LLM Integration',
-      'Prompt Engineering',
-      'STT / TTS Pipelines',
-      'RAG (Basics)'
-    ]
+    items: ['OpenAI API & LLM Integration', 'Prompt Engineering', 'LiveKit Agents', 'SIP / PSTN', 'STT / TTS Pipelines']
   },
   {
-    title: 'Security & Systems',
-    items: [
-      'API Security',
-      'Linux Internals',
-      'Networking',
-      'Malware Analysis',
-      'Burp Suite',
-      'Wireshark'
-    ]
-  },
-  {
-    title: 'App & Backend',
-    items: [
-      'Flutter',
-      'Node.js',
-      'REST APIs',
-      'PostgreSQL',
-      'Firebase',
-      'Deployment Pipelines'
-    ]
-  },
-  {
-    title: 'Creative & Tools',
-    items: [
-      'Adobe Photoshop',
-      'Illustrator',
-      'After Effects',
-      'Figma (Intermediate)',
-      'Git & GitHub'
-    ]
+    title: 'Languages & Tools',
+    items: ['Python, C, SQL, TypeScript, JavaScript', 'Dart (Flutter), Swift', 'Linux (Arch)', 'Git, Jira, Claude Code']
   }
 ]
 
+const stack = ['FIDO2 / WebAuthn', 'AWS', 'Rust', 'Flutter', 'FastAPI', 'Tauri', 'PostgreSQL', 'Redis', 'LiveKit', 'BLE', 'Docker', 'Cloudflare']
+
 export default function Skills () {
   return (
-    <section className='min-h-screen py-32 px-6 flex items-center'>
-      <div className='max-w-6xl mx-auto w-full'>
+    <>
+      <Marquee items={stack} reverse={false} outline />
+      <section id='skills' className='mx-auto max-w-[1360px] px-[6vw] py-24 md:py-36'>
+        <Reveal><div className='eyebrow mb-5'>03 — Toolbox</div></Reveal>
         <Reveal>
-          <h2 className='text-3xl md:text-4xl font-semibold text-center'>
-            Skills & Expertise
+          <h2 className='display max-w-[16ch] font-grotesk text-[clamp(38px,6vw,84px)] font-semibold leading-[.98] tracking-[-0.04em]'>
+            Backend-deep, with a <em>security</em> reflex.
           </h2>
         </Reveal>
 
-        <div className='mt-16 grid grid-cols-1 md:grid-cols-2 gap-8'>
-          {skills.map((group, index) => (
-            <Reveal key={index}>
-              <div
-                className='
-rounded-2xl
-bg-neutral-900/70
-backdrop-blur
-border border-neutral-800
-p-8
-hover:border-accent
-hover:shadow-[0_0_60px_rgba(59,130,246,0.15)]
-transition-all duration-300
-'
-              >
-                <h3 className='text-xl font-medium mb-4'>{group.title}</h3>
-
-                <ul className='space-y-2 text-neutral-400'>
-                  {group.items.map((skill, i) => (
-                    <li key={i} className='flex items-center gap-2'>
-                      <span className='w-1.5 h-1.5 rounded-full bg-neutral-500' />
-                      {skill}
+        <div className='mt-14 grid gap-5 md:mt-[70px] md:grid-cols-2'>
+          {skills.map((g, i) => (
+            <Reveal key={g.title} delay={i * 0.06}>
+              <div className='h-full rounded-[20px] border border-white/10 bg-gradient-to-b from-panel to-transparent p-7 transition duration-300 hover:-translate-y-1.5 hover:border-violet/60'>
+                <h3 className='mb-6 font-mono text-xs font-medium uppercase tracking-widest text-lime'>{g.title}</h3>
+                <ul className='grid gap-2.5'>
+                  {g.items.map(s => (
+                    <li key={s} className='flex items-start gap-2.5 text-[15px] text-neutral-300'>
+                      <span className='mt-[9px] h-[5px] w-[5px] shrink-0 rotate-45 rounded-[1px] bg-violet' />
+                      {s}
                     </li>
                   ))}
                 </ul>
@@ -84,7 +65,7 @@ transition-all duration-300
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
