@@ -16,6 +16,21 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: 'IronRaven',
+    kind: 'Post-quantum cryptography (in progress)',
+    problem:
+      'Email servers can read everything they store, and today\'s encryption will not survive a quantum computer. I wanted mail between my own users to stay private even from the server.',
+    decision:
+      'Building a mail server and client in Rust, with the encryption done in the app and never on the server: hybrid X25519 + ML-KEM-768 key exchange, Ed25519 + ML-DSA-65 signatures, and ChaCha20-Poly1305 for message bodies. SMTP is hand-written on raw tokio sockets, with one Rust core shared by Tauri 2 desktop and Android apps.',
+    outcome: [
+      'ML-KEM-768 encryption with ChaCha20-Poly1305 working end to end',
+      'Local SMTP server that handles a full message',
+      'Next: SMTP hardening, hybrid exchange with signatures, SQLite storage, then rustls, accounts and the apps',
+      'Mail to outside providers is plain TLS email, and the plan says so clearly'
+    ],
+    tech: ['Rust', 'tokio', 'ML-KEM', 'ML-DSA', 'X25519', 'ChaCha20-Poly1305', 'rustls', 'SQLite', 'Tauri 2']
+  },
+  {
     title: 'Face Engine',
     kind: 'Computer vision',
     problem:
@@ -226,7 +241,7 @@ function Row ({ p, i, open, onToggle }: { p: Project; i: number; open: boolean; 
 }
 
 export default function Projects () {
-  const [open, setOpen] = useState<number | null>(2)
+  const [open, setOpen] = useState<number | null>(0)
 
   return (
     <section id='work' className='mx-auto max-w-[1360px] px-[6vw] py-24 md:py-36'>

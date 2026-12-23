@@ -12,7 +12,7 @@ const P = (cmd: string) => (
 const STEPS: { cmd: string; out: string }[] = [
   { cmd: 'whoami', out: 'Vaishak T — backend & security engineer' },
   { cmd: 'cat focus.txt', out: 'passwordless auth · AWS infrastructure · AI voice agents\nBLE reverse engineering · computer vision' },
-  { cmd: 'ls products/', out: 'KratosID/  Mukham/  ANPR-OCR/  OpenBuds/  API-Guardian/' },
+  { cmd: 'ls products/', out: 'KratosID/  Mukham/  ANPR-OCR/  OpenBuds/  IronRaven/  API-Guardian/' },
   { cmd: 'status', out: 'open to interesting problems' }
 ]
 
