@@ -21,14 +21,15 @@ const projects: Project[] = [
     problem:
       'Email servers can read everything they store, and today\'s encryption will not survive a quantum computer. I wanted mail between my own users to stay private even from the server.',
     decision:
-      'Building a mail server and client in Rust, with the encryption done in the app and never on the server: hybrid X25519 + ML-KEM-768 key exchange, Ed25519 + ML-DSA-65 signatures, and ChaCha20-Poly1305 for message bodies. SMTP is hand-written on raw tokio sockets, with one Rust core shared by Tauri 2 desktop and Android apps.',
+      'Building a mail server, web mail and apps in Rust where encryption happens on the client and never on the server: hybrid X25519 + ML-KEM-768 key exchange, Ed25519 + ML-DSA-65 signatures and ChaCha20-Poly1305 for message bodies. Login uses a password, and only a derived key reaches the server. SMTP is hand-written on raw tokio sockets, with one Rust core shared by every client.',
     outcome: [
-      'ML-KEM-768 encryption with ChaCha20-Poly1305 working end to end',
-      'Local SMTP server that handles a full message',
-      'Next: SMTP hardening, hybrid exchange with signatures, SQLite storage, then rustls, accounts and the apps',
-      'Mail to outside providers is plain TLS email, and the plan says so clearly'
+      'End-to-end encrypted and signed mail between users, with tampered or forged messages rejected',
+      'Organisations, roles, sessions and rate limits, with PostgreSQL storage and private keys sealed under the user\'s password (Argon2id)',
+      'Web mail (read, send, reply, forward, bin, sender blocking) and a web admin, in Leptos compiled to WebAssembly',
+      'Mail sent from a real domain reaches Gmail with SPF, DKIM and DMARC passing',
+      'Still open: receiving from outside, backups, the Flutter desktop and Android apps, fuzzing and an outside crypto review. The crypto libraries are unaudited, so it is a learning system until reviewed'
     ],
-    tech: ['Rust', 'tokio', 'ML-KEM', 'ML-DSA', 'X25519', 'ChaCha20-Poly1305', 'rustls', 'SQLite', 'Tauri 2']
+    tech: ['Rust', 'tokio', 'ML-KEM', 'ML-DSA', 'X25519', 'Ed25519', 'Argon2id', 'PostgreSQL', 'Docker', 'Leptos', 'WebAssembly', 'Flutter', 'Amazon SES']
   },
   {
     title: 'Face Engine',
